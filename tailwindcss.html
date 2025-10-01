@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pizza Delight</title>
+  <style>
+    /* ==== GLOBAL ==== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background: #fffdf8;
+      color: #333;
+      line-height: 1.6;
+    }
+    a { text-decoration: none; }
+
+    /* ==== HEADER ==== */
+    header {
+      background: #d62828;
+      color: #fff;
+      padding: 15px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    header h1 {
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+    nav a {
+      color: white;
+      margin-left: 20px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      color: #ffba08;
+    }
+
+    /* ==== HERO ==== */
+    .hero {
+      height: 90vh;
+      background: url("https://images.unsplash.com/photo-1601924928376-3ccf9fda9d88") no-repeat center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+    }
+    .hero-content {
+      position: relative;
+      color: #fff;
+      max-width: 700px;
+      z-index: 2;
+    }
+    .hero-content h2 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 14px 30px;
+      background: #ffba08;
+      color: #222;
+      font-weight: bold;
+      border-radius: 50px;
+      transition: 0.3s ease;
+    }
+    .btn:hover {
+      background: #faa307;
+      transform: scale(1.05);
+    }
+
+    /* ==== MENU ==== */
+    .menu {
+      padding: 80px 8%;
+      text-align: center;
+    }
+    .menu h2 {
+      font-size: 2.2rem;
+      margin-bottom: 40px;
+      color: #d62828;
+    }
+    .menu-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+    .card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .card h3 {
+      margin: 15px 0 5px;
+      color: #d62828;
+    }
+    .card p {
+      padding: 0 15px;
+      font-size: 0.95rem;
+    }
+    .price {
+      margin: 12px 0;
+      font-weight: bold;
+      font-size: 1.1rem;
+      color: #333;
+    }
+
+    /* ==== CONTACT ==== */
+    .contact {
+      padding: 80px 8%;
+      background: #f8f9fa;
+      text-align: center;
+    }
+    .contact h2 {
+      font-size: 2rem;
+      margin-bottom: 30px;
+      color: #d62828;
+    }
+    form {
+      max-width: 500px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    input, textarea {
+      padding: 14px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+    }
+    textarea { resize: none; }
+    form button {
+      background: #d62828;
+      border: none;
+      padding: 14px;
+      font-size: 1rem;
+      color: #fff;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    form button:hover {
+      background: #b71c1c;
+    }
+
+    /* ==== FOOTER ==== */
+    footer {
+      background: #222;
+      color: #bbb;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+    footer a {
+      color: #ffba08;
+      margin: 0 10px;
+    }
+
+    /* ==== RESPONSIVE ==== */
+    @media (max-width: 768px) {
+      .hero-content h2 {
+        font-size: 2rem;
+      }
+      header h1 { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>🍕 Pizza Delight</h1>
+    <nav>
+      <a href="#menu">Menu</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Freshly Baked, Just for You!</h2>
+      <p>Order your favorite pizza now and enjoy the perfect taste at home.</p>
+      <a href="#menu" class="btn">View Menu</a>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu" id="menu">
+    <h2>Our Popular Pizzas</h2>
+    <div class="menu-items">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1601925112049-6e1f72a4a640" alt="Margherita Pizza">
+        <h3>Margherita</h3>
+        <p>Classic cheese & tomato perfection with fresh basil.</p>
+        <div class="price">$8.99</div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1548365328-9f547182a58c" alt="Pepperoni Pizza">
+        <h3>Pepperoni</h3>
+        <p>Generously topped with spicy pepperoni & mozzarella.</p>
+        <div class="price">$10.99</div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38" alt="Veggie Pizza">
+        <h3>Veggie Special</h3>
+        <p>Loaded with fresh veggies, olives, and extra cheese.</p>
+        <div class="price">$9.49</div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1603079844064-6eaf70e2f0a9" alt="BBQ Chicken Pizza">
+        <h3>BBQ Chicken</h3>
+        <p>Grilled chicken, smoky BBQ sauce, onions, & cheese.</p>
+        <div class="price">$11.49</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <h2>Get in Touch</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="5" placeholder="Your Message"></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Pizza Delight | Follow us on 
+      <a href="#">Facebook</a> | 
+      <a href="#">Instagram</a>
+    </p>
+  </footer>
+
+</body>
+</html>
+
